@@ -1,0 +1,75 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+    <title>Dibiya The Foodi</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- Background Video -->
+    <video id="bgVideo" autoplay muted loop playsinline>
+        <source src="assets/Background.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <!-- Ending Video -->
+    <video id="endingVideo" class="hidden" playsinline>
+        <source src="assets/Ending.mp4" type="video/mp4">
+        Your browser does not support the video tag.
+    </video>
+
+    <div id="homeScreen" class="screen">
+
+        <img src="assets/Head.jpg" id="logo" alt="Dibiya The Foodi Logo">
+
+        <!-- Home Screen Music -->
+        <audio id="homeMusic" loop>
+            <source src="assets/Bgmusic.mp3" type="audio/mpeg">
+            Your browser does not support the audio element.
+        </audio>
+
+        <h1>🍱 Dibiya The Foodi</h1>
+
+        <button class="playBtn" onclick="startGame()">Eat Now</button>
+
+    </div>
+
+    <div id="gameScreen" class="screen hidden">
+
+        <h2>Score: <span id="scoreValue">0</span></h2>
+
+        <canvas id="game" width="400" height="400"></canvas>
+
+        <div id="controls">
+
+            <button class="controlBtn" onclick="setDirection('UP')">▲</button>
+
+            <div class="middle">
+                <button class="controlBtn" onclick="setDirection('LEFT')">◀</button>
+                <button class="controlBtn" onclick="setDirection('DOWN')">▼</button>
+                <button class="controlBtn" onclick="setDirection('RIGHT')">▶</button>
+            </div>
+
+        </div>
+
+    </div>
+
+    <div id="gameOver" class="screen hidden">
+
+        <h1>Game Over</h1>
+
+        <h2>Score: <span id="finalScore"></span></h2>
+
+        <button class="playBtn" onclick="startGame()">
+            Play Again
+        </button>
+
+    </div>
+
+    <script src="script.js"></script>
+
+</body>
+</html>
