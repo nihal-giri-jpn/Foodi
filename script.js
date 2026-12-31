@@ -6,7 +6,7 @@ const bgVideo = document.getElementById("bgVideo");
 const endingVideo = document.getElementById("endingVideo");
 
 const snakeImg = new Image();
-snakeImg.src = "assets/Head.jpg";
+snakeImg.src = "assets/Head.png";
 
 const foodImg = new Image();
 foodImg.src = "assets/Food.jpg";
