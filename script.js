@@ -20,6 +20,8 @@ loseSound.volume = 0.8;
 
 const box = 20;
 const grid = 20;
+const headSize = 24;
+const initialSpeed = 200;
 
 let snake;
 let food;
@@ -58,17 +60,15 @@ function startGame(){
     food = randomFood();
 
     clearInterval(game);
-    game = setInterval(draw,120);
-
+    game = setInterval(draw, initialSpeed);
 }
 
 function randomFood(){
 
-    return{
+    return {
         x:Math.floor(Math.random()*grid)*box,
         y:Math.floor(Math.random()*grid)*box
     };
-
 }
 
 function setDirection(dir){
@@ -84,7 +84,6 @@ function setDirection(dir){
 
     if(dir==="DOWN" && direction!=="UP")
         direction="DOWN";
-
 }
 
 document.addEventListener("keydown",(e)=>{
@@ -93,7 +92,6 @@ document.addEventListener("keydown",(e)=>{
     if(e.key==="ArrowRight") setDirection("RIGHT");
     if(e.key==="ArrowUp") setDirection("UP");
     if(e.key==="ArrowDown") setDirection("DOWN");
-
 });
 
 function collision(head){
@@ -101,15 +99,11 @@ function collision(head){
     for(let i=0;i<snake.length;i++){
 
         if(head.x===snake[i].x && head.y===snake[i].y){
-
             return true;
-
         }
-
     }
 
     return false;
-
 }
 
 function draw(){
@@ -127,14 +121,16 @@ function draw(){
 
     for(let i=0;i<snake.length;i++){
 
+        const size = i === 0 ? headSize : box;
+        const offset = (size - box) / 2;
+
         ctx.drawImage(
             snakeImg,
-            snake[i].x,
-            snake[i].y,
-            box,
-            box
+            snake[i].x - offset,
+            snake[i].y - offset,
+            size,
+            size
         );
-
     }
 
     let headX=snake[0].x;
@@ -146,10 +142,10 @@ function draw(){
     if(direction==="DOWN") headY+=box;
 
     if(
-        headX<0||
-        headY<0||
-        headX>=400||
-        headY>=400||
+        headX<0 ||
+        headY<0 ||
+        headX>=400 ||
+        headY>=400 ||
         collision({x:headX,y:headY})
     ){
 
@@ -164,7 +160,6 @@ function draw(){
         document.getElementById("finalScore").textContent = score;
 
         return;
-
     }
 
     if(headX===food.x && headY===food.y){
@@ -192,25 +187,27 @@ function draw(){
             endingVideo.play();
 
             return;
-
         }
+
+        // Gradually increase movement speed
+        clearInterval(game);
+        const newSpeed = initialSpeed - score * 5;
+        game = setInterval(draw, newSpeed);
 
         food = randomFood();
 
     }else{
 
         snake.pop();
-
     }
 
     snake.unshift({
         x:headX,
         y:headY
     });
-
 }
 
-// Start the home music after the first user tap
+// Start home music after the first user tap
 document.querySelector(".playBtn").addEventListener("click", () => {
     homeMusic.play().catch(() => {});
 });
